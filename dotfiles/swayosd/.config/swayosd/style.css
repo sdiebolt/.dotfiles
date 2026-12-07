@@ -1,0 +1,25 @@
+/* Square OSD matching Omarchy's Catppuccin theme. */
+window {
+    border-radius: 0;
+    opacity: 0.97;
+    border: 2px solid #89b4fa;
+    background-color: #1e1e2e;
+}
+
+label {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 11pt;
+    color: #cdd6f4;
+}
+
+image {
+    color: #cdd6f4;
+}
+
+progressbar {
+    border-radius: 0;
+}
+
+progress {
+    background-color: #89b4fa;
+}

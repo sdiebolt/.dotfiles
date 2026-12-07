@@ -31,18 +31,28 @@ hl.on("hyprland.start", function()
         "gsettings set org.gnome.desktop.interface color-scheme prefer-dark",
         "gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark",
         "dbus-update-activation-environment --systemd --all",
+        "swayosd-server",
     }) do
         hl.exec_cmd(cmd)
     end
 end)
 
 hl.config({
+    -- Omarchy look, Catppuccin Mocha accent.
     general = {
-        border_size = 0,
+        gaps_in = 5,
+        gaps_out = 10,
+        border_size = 2,
+        col = {
+            active_border = "rgb(89b4fa)",
+            inactive_border = "rgb(45475a)",
+        },
     },
 
     decoration = {
-        rounding = 12,
+        rounding = 0,
+        shadow = { enabled = false },
+        blur = { enabled = true, size = 3, passes = 1 },
     },
 
     input = {
@@ -74,16 +84,22 @@ hl.config({
     },
 })
 
-hl.curve("myBezier", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
-hl.curve("noBezier", { type = "bezier", points = { { 0.1, 0.9 }, { 0.1, 1 } } })
+hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
 
-hl.animation({ leaf = "windows", enabled = true, speed = 10, bezier = "myBezier", style = "popin 40%" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 7, bezier = "myBezier" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 20, bezier = "myBezier", style = "popin 60%" })
-hl.animation({ leaf = "border", enabled = true, speed = 10, bezier = "default" })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 8, bezier = "default" })
-hl.animation({ leaf = "fade", enabled = true, speed = 7, bezier = "default" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 6, bezier = "default", style = "slide" })
+hl.animation({ leaf = "windows", enabled = true, speed = 4.8, bezier = "easeOutQuint", style = "popin 87%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.5, bezier = "easeOutQuint", style = "popin 87%" })
+hl.animation({ leaf = "border", enabled = true, speed = 5.4, bezier = "easeOutQuint" })
+hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "easeOutQuint" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "easeOutQuint", style = "slide" })
+
+-- Waybar launches TUIs as `ghostty --class=TUI.float -e <cmd>`.
+hl.window_rule({
+    name = "float-tuis",
+    match = { class = "^(TUI\\.float|org\\.gnome\\.Calculator)$" },
+    float = true,
+    center = true,
+    size = "875 600",
+})
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 hl.gesture({
@@ -139,10 +155,10 @@ hl.bind(mod_shift .. " + C", hl.dsp.exec_cmd("hyprpicker --no-fancy --autocopy -
 hl.bind(mod_shift .. " + O", hl.dsp.dpms({ action = "off", monitor = "eDP-1" }))
 hl.bind(mod_shift .. " + L", hl.dsp.exec_cmd(lock_and_screen_off_cmd))
 
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume raise"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("swayosd-client --output-volume lower"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"), { locked = true, repeating = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("swayosd-client --input-volume mute-toggle"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -dnvidia_0 -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -dnvidia_0 -e4 -n2 set 5%-"), { locked = true, repeating = true })
 

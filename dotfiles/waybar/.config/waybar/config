@@ -2,28 +2,27 @@
     "reload_style_on_change": true,
     "layer": "top",
     "position": "top",
-    "height": 0,
     "spacing": 0,
-    "mode": "dock",
+    "height": 26,
     "modules-left": [
         "hyprland/workspaces"
     ],
     "modules-center": [
-        "hyprland/window"
-    ],
-    "modules-right": [
-        "tray",
-        "network",
-        "cpu",
-        "pulseaudio",
-        "battery",
         "clock"
     ],
+    "modules-right": [
+        "group/tray-expander",
+        "bluetooth",
+        "network",
+        "pulseaudio",
+        "cpu",
+        "power-profiles-daemon",
+        "battery"
+    ],
     "hyprland/workspaces": {
-        "disable-scroll": true,
+        "on-click": "activate",
         "format": "{icon}",
         "format-icons": {
-            "default": "",
             "1": "1",
             "2": "2",
             "3": "3",
@@ -36,8 +35,6 @@
             "10": "0",
             "active": "󱓻"
         },
-        "all-outputs": true,
-        "on-click": "activate",
         "persistent-workspaces": {
             "1": [],
             "2": [],
@@ -46,64 +43,127 @@
             "5": []
         }
     },
-    "cpu": {
-        "interval": 5,
-        "format": " {usage}%"
+    "clock": {
+        "format": "{:L%A %H:%M}",
+        "format-alt": "{:L%d %B W%V %Y}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    },
+    "group/tray-expander": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 600,
+            "children-class": "tray-group-item"
+        },
+        "modules": [
+            "custom/expand-icon",
+            "tray"
+        ]
+    },
+    "custom/expand-icon": {
+        "format": "",
+        "tooltip": false
     },
     "tray": {
-        "icon-size": 13,
-        "spacing": 10
+        "icon-size": 12,
+        "spacing": 17
     },
-    "clock": {
-        "format": " {:%H:%M   %e %b}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    "bluetooth": {
+        "format": "󰂯",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱",
+        "format-no-controller": "",
+        "tooltip-format": "Devices connected: {num_connections}",
+        "on-click": "ghostty --class=TUI.float -e bluetui"
+    },
+    "network": {
+        "format-icons": [
+            "󰤯",
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+        "format": "{icon}",
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰀂",
+        "format-disconnected": "󰤮",
+        "tooltip-format-wifi": "{essid} ({frequency} GHz, {signalStrength}%)",
+        "tooltip-format-ethernet": "{ifname} {ipaddr}/{cidr}",
+        "tooltip-format-disconnected": "Disconnected",
+        "interval": 3,
+        "on-click": "ghostty --class=TUI.float -e nmtui"
     },
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "tooltip": false,
-        "format-muted": "",
-        "on-click": "pamixer -t",
-        "on-scroll-up": "pamixer -i 5",
-        "on-scroll-down": "pamixer -d 5",
-        "scroll-step": 5,
+        "format": "{icon}",
+        "format-muted": "󰝟",
         "format-icons": {
             "headphone": "",
-            "hands-free": "",
             "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
             "default": [
                 "",
                 "",
                 ""
             ]
+        },
+        "tooltip-format": "Playing at {volume}%",
+        "scroll-step": 5,
+        "on-click": "ghostty --class=TUI.float -e wiremix",
+        "on-click-right": "pamixer -t"
+    },
+    "cpu": {
+        "interval": 5,
+        "format": "󰍛",
+        "tooltip-format": "CPU {usage}%",
+        "on-click": "ghostty --class=TUI.float -e btop"
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}",
+        "format-icons": {
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
         }
     },
-    "network": {
-        "format-wifi": "  {signalStrength}%",
-        "format-ethernet": "{ipaddr}/{cidr} ",
-        "tooltip-format": "{essid} - {ifname} via {gwaddr}",
-        "format-linked": "{ifname} (No IP)",
-        "format-disconnected": " Disconnected",
-        "format-alt": "{ifname}:{essid} {ipaddr}/{cidr}"
-    },
     "battery": {
-        "states": {
-            "good": 95,
-            "warning": 30,
-            "critical": 15
+        "format": "{capacity}% {icon}",
+        "format-discharging": "{icon}",
+        "format-charging": "{icon}",
+        "format-plugged": "󰚥",
+        "format-full": "󰂅",
+        "format-icons": {
+            "charging": [
+                "󰢜",
+                "󰂆",
+                "󰂇",
+                "󰂈",
+                "󰢝",
+                "󰂉",
+                "󰢞",
+                "󰂊",
+                "󰂋",
+                "󰂅"
+            ],
+            "default": [
+                "󰁺",
+                "󰁻",
+                "󰁼",
+                "󰁽",
+                "󰁾",
+                "󰁿",
+                "󰂀",
+                "󰂁",
+                "󰂂",
+                "󰁹"
+            ]
         },
-        "format": "{icon} {capacity}%",
-        "format-charging": " {capacity}%",
-        "format-plugged": " {capacity}%",
-        "format-alt": "{time} {icon}",
-        "format-icons": [
-            "",
-            "",
-            "",
-            "",
-            ""
-        ]
+        "tooltip-format-discharging": "{power:>1.0f}W↓ {capacity}% ({time})",
+        "tooltip-format-charging": "{power:>1.0f}W↑ {capacity}%",
+        "interval": 5,
+        "states": {
+            "warning": 20,
+            "critical": 10
+        }
     }
 }
