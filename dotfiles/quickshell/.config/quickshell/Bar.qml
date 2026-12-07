@@ -1,0 +1,111 @@
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import Quickshell.Bluetooth
+import Quickshell.Networking
+import Quickshell.Services.Pipewire
+import Quickshell.Services.UPower
+
+PanelWindow {
+    id: bar
+    required property var modelData
+    screen: modelData
+
+    // One panel open at a time, across the whole bar.
+    property var openPanel: null
+    function toggle(panel) { openPanel = openPanel === panel ? null : panel }
+
+    anchors {
+        top: true
+        left: true
+        right: true
+    }
+    implicitHeight: Theme.barHeight
+    color: Theme.bar
+
+    Workspaces {
+        anchors.left: parent.left
+        anchors.leftMargin: 8
+        anchors.verticalCenter: parent.verticalCenter
+    }
+
+    T {
+        id: clock
+        property bool alt: false
+        anchors.centerIn: parent
+        // Pinned to English: the system LC_TIME is French.
+        text: Qt.locale("en_GB").toString(systemClock.date, alt ? "d MMMM yyyy" : "dddd HH:mm")
+
+        SystemClock {
+            id: systemClock
+            precision: SystemClock.Minutes
+        }
+        MouseArea {
+            anchors.fill: parent
+            onClicked: clock.alt = !clock.alt
+        }
+    }
+
+    RowLayout {
+        anchors.right: parent.right
+        anchors.rightMargin: 10
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 16
+
+        Tray { bar: bar }
+
+        BarIcon {
+            id: btIcon
+            readonly property var adapter: Bluetooth.defaultAdapter
+            readonly property bool connected: Bluetooth.devices.values.some(d => d.connected)
+            visible: adapter !== null
+            text: Theme.glyph(!adapter || !adapter.enabled ? 0xF00B2 : connected ? 0xF00B1 : 0xF00AF)
+            active: bar.openPanel === btPanel
+            onClicked: bar.toggle(btPanel)
+        }
+
+        BarIcon {
+            id: netIcon
+            readonly property var devices: Networking.devices ? Networking.devices.values : []
+            readonly property var wifi: devices.find(d => d.type === DeviceType.Wifi && d.connected)
+            readonly property var wired: devices.find(d => d.type === DeviceType.Wired && d.connected)
+            readonly property var current: wifi && wifi.networks ? wifi.networks.values.find(n => n.connected) : null
+            text: wired ? Theme.glyph(0xF0002)
+                : current ? Theme.wifiGlyph(current.signalStrength)
+                : Theme.glyph(0xF092E)
+            active: bar.openPanel === netPanel
+            onClicked: bar.toggle(netPanel)
+        }
+
+        BarIcon {
+            id: audioIcon
+            readonly property var sink: Pipewire.defaultAudioSink
+            readonly property real volume: sink && sink.audio ? sink.audio.volume : 0
+            PwObjectTracker { objects: [audioIcon.sink] }
+            text: !sink || !sink.audio || sink.audio.muted ? Theme.glyph(0xF075F)
+                : Theme.glyph(volume < 0.34 ? 0xF026 : volume < 0.67 ? 0xF027 : 0xF028)
+            active: bar.openPanel === audioPanel
+            onClicked: bar.toggle(audioPanel)
+            onRightClicked: if (sink && sink.audio) sink.audio.muted = !sink.audio.muted
+        }
+
+        BarIcon {
+            id: powerIcon
+            readonly property var battery: UPower.displayDevice
+            visible: battery.isLaptopBattery
+            text: battery.state === UPowerDeviceState.FullyCharged ? Theme.glyph(0xF06A5)
+                : Theme.batteryGlyph(battery.percentage, !UPower.onBattery)
+            color: active ? Theme.accent
+                : UPower.onBattery && battery.percentage <= 0.1 ? Theme.red
+                : UPower.onBattery && battery.percentage <= 0.2 ? Theme.yellow
+                : Theme.fg
+            active: bar.openPanel === powerPanel
+            onClicked: bar.toggle(powerPanel)
+        }
+    }
+
+    BluetoothPanel { id: btPanel; bar: bar; anchorItem: btIcon }
+    NetworkPanel { id: netPanel; bar: bar; anchorItem: netIcon }
+    AudioPanel { id: audioPanel; bar: bar; anchorItem: audioIcon }
+    PowerPanel { id: powerPanel; bar: bar; anchorItem: powerIcon }
+}
