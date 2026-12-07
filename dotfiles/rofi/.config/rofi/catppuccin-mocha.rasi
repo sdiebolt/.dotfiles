@@ -6,7 +6,7 @@
     muted:    #6c7086;
     accent:   #89b4fa;
 
-    font: "Monaspace Neon NF 13";
+    font: "Inter, Symbols Nerd Font Mono 12";
     background-color: transparent;
     text-color: @fg;
     border-radius: 0;

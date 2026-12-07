@@ -29,7 +29,7 @@
 
     sort = yes
 
-    font = Monaspace Neon NF 11
+    font = Inter, Symbols Nerd Font Mono 11
 
     line_height = 0
 

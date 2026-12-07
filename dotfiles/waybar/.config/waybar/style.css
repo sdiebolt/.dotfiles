@@ -12,8 +12,8 @@
     border: none;
     border-radius: 0;
     min-height: 0;
-    font-family: "Monaspace Neon NF";
-    font-size: 12px;
+    font-family: "Inter", "Symbols Nerd Font Mono";
+    font-size: 13px;
 }
 
 .modules-left {
