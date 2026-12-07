@@ -13,7 +13,6 @@
     dest: "{{ ansible_facts.env.HOME }}/.config/systemd/user/graphical-session.target.wants/{{ item }}.service"
     state: link
   loop:
-    - waybar
     - hypridle
     - hyprpaper
     - hyprpolkitagent

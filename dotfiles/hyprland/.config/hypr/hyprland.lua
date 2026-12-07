@@ -32,6 +32,7 @@ hl.on("hyprland.start", function()
         "gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark",
         "dbus-update-activation-environment --systemd --all",
         "swayosd-server",
+        "qs",
     }) do
         hl.exec_cmd(cmd)
     end

@@ -90,6 +90,7 @@ arch_pacman_packages:
   - hyprlock
   - hypridle
   - waybar
+  - quickshell
   - swayosd
   - wiremix
   - qt5ct
