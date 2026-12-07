@@ -14,10 +14,10 @@ Singleton {
     readonly property color yellow: "#f9e2af"
     readonly property color green: "#a6e3a1"
 
-    readonly property string font: "Inter"
+    readonly property string font: "Monaspace Neon NF"
     readonly property string iconFont: "Symbols Nerd Font Mono"
-    readonly property int fontSize: 13
-    readonly property int barHeight: 26
+    readonly property int fontSize: 14
+    readonly property int barHeight: 30
     readonly property int border: 2
     readonly property int gap: 6
 

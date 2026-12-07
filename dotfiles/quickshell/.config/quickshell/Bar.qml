@@ -29,20 +29,19 @@ PanelWindow {
         anchors.verticalCenter: parent.verticalCenter
     }
 
-    T {
+    BarIcon {
         id: clock
-        property bool alt: false
         anchors.centerIn: parent
+        font.family: Theme.font
+        font.pixelSize: Theme.fontSize
         // Pinned to English: the system LC_TIME is French.
-        text: Qt.locale("en_GB").toString(systemClock.date, alt ? "d MMMM yyyy" : "dddd HH:mm")
+        text: Qt.locale("en_GB").toString(systemClock.date, "dddd HH:mm")
+        active: bar.openPanel === calendarPanel
+        onClicked: bar.toggle(calendarPanel)
 
         SystemClock {
             id: systemClock
             precision: SystemClock.Minutes
-        }
-        MouseArea {
-            anchors.fill: parent
-            onClicked: clock.alt = !clock.alt
         }
     }
 
@@ -53,6 +52,8 @@ PanelWindow {
         spacing: 16
 
         Tray { bar: bar }
+
+        KeyboardLayout {}
 
         BarIcon {
             id: btIcon
@@ -104,6 +105,7 @@ PanelWindow {
         }
     }
 
+    CalendarPanel { id: calendarPanel; bar: bar; anchorItem: clock }
     BluetoothPanel { id: btPanel; bar: bar; anchorItem: btIcon }
     NetworkPanel { id: netPanel; bar: bar; anchorItem: netIcon }
     AudioPanel { id: audioPanel; bar: bar; anchorItem: audioIcon }
