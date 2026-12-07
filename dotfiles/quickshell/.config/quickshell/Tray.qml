@@ -3,13 +3,22 @@ import Quickshell
 import Quickshell.Widgets
 import Quickshell.Services.SystemTray
 
+// App tray icons, folded behind a chevron until clicked.
 Row {
     id: root
     required property var bar
+    property bool expanded: false
     spacing: 12
 
+    BarIcon {
+        visible: SystemTray.items.values.length > 0
+        text: Theme.glyph(root.expanded ? 0xF054 : 0xF053)
+        color: Theme.muted
+        onClicked: root.expanded = !root.expanded
+    }
+
     Repeater {
-        model: SystemTray.items.values
+        model: root.expanded ? SystemTray.items.values : []
 
         IconImage {
             id: icon
