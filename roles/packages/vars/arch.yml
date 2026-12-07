@@ -25,7 +25,6 @@ arch_pacman_packages:
   - noto-fonts-emoji 
   - noto-fonts-cjk 
   - ttf-nerd-fonts-symbols-mono
-  - ttf-jetbrains-mono-nerd
   - otf-font-awesome
 
   # CLI tools
