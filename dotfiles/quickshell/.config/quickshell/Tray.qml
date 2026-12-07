@@ -7,14 +7,27 @@ import Quickshell.Services.SystemTray
 Row {
     id: root
     required property var bar
-    property bool expanded: false
+    // Hovering reveals the icons; clicking the chevron pins them open.
+    property bool pinned: false
+    readonly property bool expanded: pinned || hover.hovered || linger.running
     spacing: 12
+
+    HoverHandler {
+        id: hover
+        onHoveredChanged: if (!hovered) linger.restart()
+    }
+
+    // Grace period so the icons don't vanish while the pointer crosses a gap.
+    Timer {
+        id: linger
+        interval: 1000
+    }
 
     BarIcon {
         visible: SystemTray.items.values.length > 0
         text: Theme.glyph(root.expanded ? 0xF054 : 0xF053)
-        color: Theme.muted
-        onClicked: root.expanded = !root.expanded
+        color: root.pinned ? Theme.accent : Theme.muted
+        onClicked: root.pinned = !root.pinned
     }
 
     Repeater {

@@ -73,18 +73,21 @@ Popup {
         month: root.month
         year: root.year
         Layout.fillWidth: true
+        // MonthGrid sizes cells from its own height, so it needs one set explicitly.
+        Layout.preferredHeight: 6 * 28 + 5 * spacing
 
         delegate: Rectangle {
-            required property var model
-            readonly property bool isToday: model.today
-            implicitHeight: 28
-            color: isToday ? Theme.accent : "transparent"
+            id: cell
+            required property int day
+            required property int month
+            required property bool today
+            color: today ? Theme.accent : "transparent"
 
             T {
                 anchors.centerIn: parent
-                text: parent.model.day
-                color: parent.isToday ? Theme.surface : parent.model.month === root.month ? Theme.fg : Theme.muted
-                font.bold: parent.isToday
+                text: cell.day
+                color: cell.today ? Theme.surface : cell.month === root.month ? Theme.fg : Theme.muted
+                font.bold: cell.today
             }
         }
 
