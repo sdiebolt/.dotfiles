@@ -41,11 +41,13 @@ bundle_args=(--file="$macos_dir/Brewfile" --no-upgrade)
 shared_stow=(--dir="$macos_dir/../dotfiles" --target="$HOME"
     zsh sheldon starship nvim zellij bat btop lsd mise uv)
 macos_stow=(--dir="$macos_dir/dotfiles" --target="$HOME" git ghostty rex)
+claude_stow=(--dir="$macos_dir/../dotfiles" --target="$HOME" --no-folding claude)
 
 preview_links() {
     local status=0
     stow --simulate --verbose "${shared_stow[@]}" || status=1
     stow --simulate --verbose "${macos_stow[@]}" || status=1
+    stow --simulate --verbose "${claude_stow[@]}" || status=1
     return "$status"
 }
 
@@ -68,4 +70,5 @@ preview_links
 "$brew_bin" bundle install "${bundle_args[@]}"
 stow "${shared_stow[@]}"
 stow "${macos_stow[@]}"
+stow "${claude_stow[@]}"
 echo "Dotfiles linked. Open a new Zsh session to load them."

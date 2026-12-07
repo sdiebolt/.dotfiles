@@ -18,7 +18,11 @@
     STOW_PATH={{ item.path | replace("dotfiles/", "") }}
     OVERRIDE_TARGET=$(cat ${STOW_PATH}/.override 2>/dev/null)
     TARGET=${OVERRIDE_TARGET:-{{ ansible_facts.env.HOME }}}
-    stow -v -t ${TARGET} ${STOW_PATH}
+    stow_flags=()
+    if [[ $STOW_PATH == claude ]]; then
+      stow_flags+=(--no-folding)
+    fi
+    stow -v "${stow_flags[@]}" -t "${TARGET}" "${STOW_PATH}"
   args:
     chdir: ./dotfiles
     executable: /bin/bash

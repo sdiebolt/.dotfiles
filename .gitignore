@@ -6,3 +6,8 @@ btop.log
 
 # uv receipt 
 uv-receipt.json
+
+# Only track reviewed Claude config, never credentials or runtime state.
+/dotfiles/claude/.claude/*
+!/dotfiles/claude/.claude/CLAUDE.md
+!/dotfiles/claude/.claude/settings.json
