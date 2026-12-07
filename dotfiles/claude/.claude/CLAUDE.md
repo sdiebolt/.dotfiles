@@ -64,3 +64,7 @@
 - Prefer functional programming where appropriate
 - Use list/dict comprehensions for simple transformations
 - Keep functions focused on single responsibilities
+
+## Git
+
+- Never add Claude/Claude Code attribution, "Generated with" footers, Co-Authored-By trailers, or session links to commits, PRs, issues, or code comments.
