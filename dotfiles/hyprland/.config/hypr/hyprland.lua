@@ -13,6 +13,14 @@ hl.monitor({
     bitdepth = 8,
 })
 
+-- Per-monitor choices from the bar's display panel (Quickshell), kept per machine.
+local saved_monitors = os.getenv("HOME") .. "/.local/state/hypr/monitors.lua"
+local saved_file = io.open(saved_monitors, "r")
+if saved_file then
+    saved_file:close()
+    dofile(saved_monitors)
+end
+
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")

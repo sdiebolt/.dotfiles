@@ -91,6 +91,13 @@ PanelWindow {
         }
 
         BarIcon {
+            id: displayIcon
+            text: Theme.glyph(0xF0379)
+            active: bar.openPanel === displayPanel
+            onClicked: bar.toggle(displayPanel)
+        }
+
+        BarIcon {
             id: powerIcon
             readonly property var battery: UPower.displayDevice
             visible: battery.isLaptopBattery
@@ -109,5 +116,6 @@ PanelWindow {
     BluetoothPanel { id: btPanel; bar: bar; anchorItem: btIcon }
     NetworkPanel { id: netPanel; bar: bar; anchorItem: netIcon }
     AudioPanel { id: audioPanel; bar: bar; anchorItem: audioIcon }
+    DisplayPanel { id: displayPanel; bar: bar; anchorItem: displayIcon }
     PowerPanel { id: powerPanel; bar: bar; anchorItem: powerIcon }
 }
