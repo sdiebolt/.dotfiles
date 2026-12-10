@@ -6,6 +6,7 @@ Icon {
     signal clicked
     signal rightClicked
     property bool active: false
+    readonly property alias hovered: area.containsMouse
 
     color: active ? Theme.accent : area.containsMouse ? Theme.accent : Theme.fg
     height: Theme.barHeight

@@ -55,6 +55,8 @@ PanelWindow {
 
         KeyboardLayout {}
 
+        Dnd {}
+
         BarIcon {
             id: btIcon
             readonly property var adapter: Bluetooth.defaultAdapter
