@@ -80,7 +80,10 @@ Popup {
             id: cell
             required property int day
             required property int month
-            required property bool today
+            required property int year
+            // MonthGrid's own `today` role is fixed when the grid is built, so it goes stale after midnight.
+            readonly property bool today: day === root.today.getDate() && month === root.today.getMonth()
+                && year === root.today.getFullYear()
             color: today ? Theme.accent : "transparent"
 
             T {
