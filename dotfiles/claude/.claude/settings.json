@@ -1,4 +1,9 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "model": "opus",
   "enabledPlugins": {
     "ponytail@ponytail": true
   },
@@ -8,6 +13,11 @@
         "source": "github",
         "repo": "DietrichGebert/ponytail"
       }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
     }
   },
   "pluginConfigs": {
