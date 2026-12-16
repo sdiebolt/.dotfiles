@@ -89,7 +89,6 @@ arch_pacman_packages:
   - hyprpolkitagent
   - hyprlock
   - hypridle
-  - waybar
   - quickshell
   - swayosd
   - wiremix
