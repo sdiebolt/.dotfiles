@@ -1,0 +1,13 @@
+[Unit]
+Description=Save incoming Taildrop files to ~/Downloads
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/taildrop-receive
+# tailscale exits when tailscaled is down; retry until it is back.
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Save incoming Taildrop files to ~/Downloads and announce each one.
+set -euo pipefail
+
+dir="${XDG_DOWNLOAD_DIR:-$HOME/Downloads}"
+mkdir -p -- "$dir"
+
+tailscale file get --loop --verbose --conflict=rename "$dir" | while IFS= read -r line; do
+    # Lines read "wrote NAME as PATH (N bytes)". Match on the directory since a
+    # name may itself contain " as ".
+    [[ $line =~ \ as\ ("$dir"/.*)\ \([0-9]+\ bytes\)$ ]] || continue
+    path=${BASH_REMATCH[1]}
+    notify-send --app-name=Taildrop "Received ${path##*/}" "Saved to ${dir/#$HOME/\~}" || true
+done

@@ -16,3 +16,9 @@
     - hypridle
     - hyprpaper
     - hyprpolkitagent
+
+- name: Enable Taildrop receiver
+  ansible.builtin.file:
+    src: "{{ ansible_facts.env.HOME }}/.config/systemd/user/taildrop-receive.service"
+    dest: "{{ ansible_facts.env.HOME }}/.config/systemd/user/graphical-session.target.wants/taildrop-receive.service"
+    state: link
