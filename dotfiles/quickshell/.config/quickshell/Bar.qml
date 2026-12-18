@@ -57,6 +57,12 @@ PanelWindow {
 
         Dnd {}
 
+        Tailscale {
+            id: tsIcon
+            active: bar.openPanel === tsPanel
+            onClicked: bar.toggle(tsPanel)
+        }
+
         BarIcon {
             id: btIcon
             readonly property var adapter: Bluetooth.defaultAdapter
@@ -117,6 +123,7 @@ PanelWindow {
     CalendarPanel { id: calendarPanel; bar: bar; anchorItem: clock }
     BluetoothPanel { id: btPanel; bar: bar; anchorItem: btIcon }
     NetworkPanel { id: netPanel; bar: bar; anchorItem: netIcon }
+    TailscalePanel { id: tsPanel; bar: bar; anchorItem: tsIcon; service: tsIcon }
     AudioPanel { id: audioPanel; bar: bar; anchorItem: audioIcon }
     DisplayPanel { id: displayPanel; bar: bar; anchorItem: displayIcon }
     PowerPanel { id: powerPanel; bar: bar; anchorItem: powerIcon }
