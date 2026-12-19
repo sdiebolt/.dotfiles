@@ -78,6 +78,7 @@ arch_pacman_packages:
   - rofi
   - nautilus
   - obsidian
+  - zotero
 
   # Hyprland and related tools
   - hyprland
