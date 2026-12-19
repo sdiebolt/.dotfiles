@@ -101,10 +101,10 @@ hl.animation({ leaf = "border", enabled = true, speed = 5.4, bezier = "easeOutQu
 hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "easeOutQuint" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "easeOutQuint", style = "slide" })
 
--- Waybar launches TUIs as `ghostty --class=TUI.float -e <cmd>`.
+-- Quickshell launches TUIs as `ghostty --class=TUI.float -e <cmd>`.
 hl.window_rule({
     name = "float-tuis",
-    match = { class = "^(TUI\\.float|org\\.gnome\\.Calculator)$" },
+    match = { class = "^(TUI\\.float|org\\.gnome\\.Calculator|nm-connection-editor)$" },
     float = true,
     center = true,
     size = "875 600",

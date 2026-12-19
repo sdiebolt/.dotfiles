@@ -54,10 +54,12 @@ Popup {
         pendingSsid = row.ssid
         if (row.known) return run(["connection", "up", "id", row.ssid])
         if (row.open) return run(["device", "wifi", "connect", row.ssid])
-        // shortcut: no EAP form; new enterprise networks go through nmtui.
+        // No EAP form here: new enterprise networks go through NM's own editor,
+        // which can't prefill the SSID from the command line.
         if (row.enterprise) {
+            pendingSsid = ""
             bar.openPanel = null
-            return Quickshell.execDetached(["ghostty", "--class=TUI.float", "-e", "nmtui"])
+            return Quickshell.execDetached(["nm-connection-editor", "--create", "--type=802-11-wireless"])
         }
         pendingSsid = ""
         passwordFor = row.ssid
@@ -199,10 +201,10 @@ Popup {
 
     ListRow {
         glyph: Theme.glyph(0xF0493)
-        title: "More settings (nmtui)"
+        title: "More settings"
         onClicked: {
             root.bar.openPanel = null
-            Quickshell.execDetached(["ghostty", "--class=TUI.float", "-e", "nmtui"])
+            Quickshell.execDetached(["nm-connection-editor"])
         }
     }
 }

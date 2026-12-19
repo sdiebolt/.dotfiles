@@ -90,6 +90,8 @@ arch_pacman_packages:
   - hyprlock
   - hypridle
   - quickshell
+  - nm-connection-editor
+  - chromium
   - swayosd
   - wiremix
   - qt5ct
