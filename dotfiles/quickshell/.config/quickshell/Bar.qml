@@ -79,7 +79,8 @@ PanelWindow {
             readonly property var wifi: devices.find(d => d.type === DeviceType.Wifi && d.connected)
             readonly property var wired: devices.find(d => d.type === DeviceType.Wired && d.connected)
             readonly property var current: wifi && wifi.networks ? wifi.networks.values.find(n => n.connected) : null
-            text: wired ? Theme.glyph(0xF0002)
+            text: Networking.connectivity === NetworkConnectivity.Portal ? Theme.glyph(0xF092B)
+                : wired ? Theme.glyph(0xF0002)
                 : current ? Theme.wifiGlyph(current.signalStrength)
                 : Theme.glyph(0xF092E)
             active: bar.openPanel === netPanel

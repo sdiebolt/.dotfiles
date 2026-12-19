@@ -110,6 +110,15 @@ hl.window_rule({
     size = "875 600",
 })
 
+-- The Quickshell network panel opens captive portals as `chromium --class=captive-portal`.
+hl.window_rule({
+    name = "float-captive-portal",
+    match = { class = "^captive-portal$" },
+    float = true,
+    center = true,
+    size = "1000 750",
+})
+
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 hl.gesture({
     fingers = 3,

@@ -63,6 +63,33 @@ Popup {
         passwordFor = row.ssid
     }
 
+    // Ported from Omarchy's bin/omarchy-network-captive-portal: open NM's plain-HTTP
+    // probe (/usr/lib/NetworkManager/conf.d/20-connectivity.conf) so the portal
+    // intercepts it, then close the window once NM reports full connectivity.
+    // Detached so MagicDNS is restored even if Quickshell restarts mid-sign-in.
+    // shortcut: exit nodes are not paused, add that if you start using one.
+    function signIn() {
+        bar.openPanel = null
+        Quickshell.execDetached(["bash", "-c", `
+            profile=$(mktemp -d)
+            dns_paused=0
+            # MagicDNS can keep the portal's own DNS from answering.
+            if [ "$(tailscale debug prefs 2>/dev/null | jq .CorpDNS)" = true ] && tailscale set --accept-dns=false; then
+                dns_paused=1
+            fi
+            trap '(( dns_paused )) && tailscale set --accept-dns=true; rm -rf "$profile"' EXIT
+            chromium --class=captive-portal --app="$1" --user-data-dir="$profile" \\
+                --no-first-run --no-default-browser-check --disable-extensions \\
+                --disable-features=HttpsUpgrades,HttpsFirstBalancedMode &
+            browser=$!
+            until [ "$(timeout 5 nmcli networking connectivity check)" = full ]; do
+                kill -0 $browser 2>/dev/null || exit 0
+                sleep 2
+            done
+            kill $browser
+            wait`, "bash", "http://ping.archlinux.org/nm-check.txt"])
+    }
+
     onOpenChanged: {
         if (wifi) wifi.scannerEnabled = open
         if (!open) { passwordFor = ""; error = "" }
@@ -85,6 +112,14 @@ Popup {
         showSwitch: true
         checked: Networking.wifiEnabled
         onToggled: root.run(["radio", "wifi", Networking.wifiEnabled ? "off" : "on"])
+    }
+
+    ListRow {
+        visible: Networking.connectivity === NetworkConnectivity.Portal
+        glyph: Theme.glyph(0xF059F)
+        title: "Sign in to network"
+        highlighted: true
+        onClicked: root.signIn()
     }
 
     ListRow {
