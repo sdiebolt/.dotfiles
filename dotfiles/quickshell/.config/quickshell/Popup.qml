@@ -33,8 +33,15 @@ PopupWindow {
     }
 
     HyprlandFocusGrab {
+        id: grab
         active: root.open
-        windows: [root, root.bar]
+        // Hyprland gives the keyboard to an arbitrary listed window, so the bar joins
+        // only after the popup has it; otherwise text fields in the popup get no keys.
+        windows: [root]
+        onActiveChanged: {
+            if (active) Qt.callLater(() => { if (grab.active) grab.windows = [root, root.bar] })
+            else windows = [root]
+        }
         onCleared: if (root.open) root.bar.openPanel = null
     }
 
