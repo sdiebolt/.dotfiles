@@ -16,6 +16,9 @@ Popup {
     // shell/plugins/panels/network/Model.js wifiRow).
     readonly property var rows: wifi && wifi.networks ? toRows(wifi.networks.values) : []
     property string passwordFor: ""
+    // Held here, not in the field: every scan rebuilds the rows and their delegates.
+    property string password: ""
+    onPasswordForChanged: password = ""
     property string pendingSsid: ""
     property string error: ""
 
@@ -174,12 +177,13 @@ Popup {
                     font.pixelSize: Theme.fontSize
                     echoMode: TextInput.Password
                     focus: parent.visible
+                    text: root.password
+                    onTextEdited: root.password = text
                     onAccepted: {
                         root.pendingSsid = modelData.ssid
-                        root.passwordFor = ""
                         // --ask reads the password from stdin, keeping it out of argv.
                         root.run(["--ask", "device", "wifi", "connect", modelData.ssid], text)
-                        text = ""
+                        root.passwordFor = ""
                     }
                     Keys.onEscapePressed: root.passwordFor = ""
 
